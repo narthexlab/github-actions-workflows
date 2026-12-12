@@ -1,6 +1,6 @@
 # github-actions-workflows
 
-Org-wide reusable GitHub Actions workflows for `overcodedz`.
+Org-wide reusable GitHub Actions workflows for `promethean-lab`.
 
 ## Available Workflows
 
@@ -11,7 +11,7 @@ Same tag strategy as `ci.yml`, plus gitleaks, hadolint and Semgrep gates before 
 ```yaml
 jobs:
   ci:
-    uses: overcodedz/github-actions-workflows/.github/workflows/enterprise-ci.yml@main
+    uses: promethean-lab/github-actions-workflows/.github/workflows/enterprise-ci.yml@main
 ```
 
 The cosign public key for verifying signed images is `cosign.pub`.
@@ -55,7 +55,7 @@ on:
 
 jobs:
   ci:
-    uses: overcodedz/github-actions-workflows/.github/workflows/ci.yml@main
+    uses: promethean-lab/github-actions-workflows/.github/workflows/ci.yml@main
 ```
 
 #### Inputs
@@ -70,7 +70,7 @@ jobs:
 ```yaml
 jobs:
   ci:
-    uses: overcodedz/github-actions-workflows/.github/workflows/ci.yml@main
+    uses: promethean-lab/github-actions-workflows/.github/workflows/ci.yml@main
     with:
       dockerfile: ./deploy/dockerfile
 ```
@@ -80,7 +80,7 @@ jobs:
 ```yaml
 jobs:
   ci:
-    uses: overcodedz/github-actions-workflows/.github/workflows/ci.yml@main
+    uses: promethean-lab/github-actions-workflows/.github/workflows/ci.yml@main
     with:
       dockerfile_target: production
 ```
@@ -91,7 +91,7 @@ jobs:
 jobs:
   test:
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, overcodedz, manual]
+    runs-on: [self-hosted, pmtlab, manual]
     steps:
       - uses: actions/checkout@v4
       - run: bun install --frozen-lockfile
@@ -100,14 +100,14 @@ jobs:
   ci:
     needs: [test]
     if: always() && (needs.test.result == 'success' || needs.test.result == 'skipped')
-    uses: overcodedz/github-actions-workflows/.github/workflows/ci.yml@main
+    uses: promethean-lab/github-actions-workflows/.github/workflows/ci.yml@main
 ```
 
 ## Requirements
 
-- **Runner**: `[self-hosted, overcodedz, manual]` with credentials injected via `envFrom` on the runner pod: `HARBOR_USERNAME`/`HARBOR_PASSWORD`, `NOTIHUB_API_KEY` and, for `enterprise-ci.yml`, `COSIGN_PRIVATE_KEY`/`COSIGN_PASSWORD`.
-- **Registry**: `harbor.internal.minhdq.dev/overcoded/<repo-name>`
-- **Build cache**: stored at `harbor.internal.minhdq.dev/overcoded/<repo-name>:buildcache`
+- **Runner**: `[self-hosted, pmtlab, manual]` with credentials injected via `envFrom` on the runner pod: `HARBOR_USERNAME`/`HARBOR_PASSWORD`, `NOTIHUB_API_KEY` and, for `enterprise-ci.yml`, `COSIGN_PRIVATE_KEY`/`COSIGN_PASSWORD`.
+- **Registry**: `harbor.internal.minhdq.dev/pmtlab/<repo-name>`
+- **Build cache**: stored at `harbor.internal.minhdq.dev/pmtlab/<repo-name>:buildcache`
 
 ## Further reading
 
