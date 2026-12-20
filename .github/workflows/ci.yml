@@ -22,7 +22,7 @@ env:
 jobs:
   build-and-push:
     name: Build, push & notify
-    runs-on: [self-hosted, pmtlab, manual]
+    runs-on: [self-hosted, narthexlab, manual]
     permissions:
       contents: read
     steps:
@@ -68,7 +68,7 @@ jobs:
           [ -n "$VERSION" ] || VERSION="$(git rev-parse --short HEAD)"
 
           # --- branch-scoped tag strategy ---
-          BASE="harbor.internal.minhdq.dev/pmtlab/${REPO_NAME}"
+          BASE="harbor.internal.minhdq.dev/narthexlab/${REPO_NAME}"
           TAGS=()
           if [ "$REF" = "refs/heads/develop" ]; then
             # DEV: dev-<short_sha>  →  ArgoCD latest strategy, regexp:^dev-.*$
@@ -110,8 +110,8 @@ jobs:
           push: true
           tags: ${{ steps.tags.outputs.tags }}
           provenance: false
-          cache-from: type=registry,ref=harbor.internal.minhdq.dev/pmtlab/${{ github.event.repository.name }}:buildcache
-          cache-to: type=registry,ref=harbor.internal.minhdq.dev/pmtlab/${{ github.event.repository.name }}:buildcache,mode=max
+          cache-from: type=registry,ref=harbor.internal.minhdq.dev/narthexlab/${{ github.event.repository.name }}:buildcache
+          cache-to: type=registry,ref=harbor.internal.minhdq.dev/narthexlab/${{ github.event.repository.name }}:buildcache,mode=max
 
       - name: Summary
         env:

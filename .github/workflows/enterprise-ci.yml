@@ -30,7 +30,7 @@ on:
         description: Build target for multi-stage Dockerfiles.
       runs_on:
         type: string
-        default: '["self-hosted", "pmtlab", "manual"]'
+        default: '["self-hosted", "narthexlab", "manual"]'
         description: JSON array of runner labels. Override to target a different runner pool.
       timeout_minutes:
         type: number
@@ -154,7 +154,7 @@ jobs:
           [ -n "$VERSION" ] || VERSION="$(git rev-parse --short HEAD)"
 
           # --- branch-scoped tag strategy (mirrors ci.yml) ---
-          IMAGE="harbor.internal.minhdq.dev/pmtlab/${REPO_NAME}"
+          IMAGE="harbor.internal.minhdq.dev/narthexlab/${REPO_NAME}"
           TAGS=()
           if [ "$REF" = "refs/heads/develop" ]; then
             # DEV: dev-<short_sha>  →  ArgoCD latest strategy, regexp:^dev-.*$
